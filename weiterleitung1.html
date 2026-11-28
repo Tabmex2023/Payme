@@ -2,21 +2,40 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bitte warten...</title>
-  <style>body { font-family: sans-serif; text-align: center; margin-top: 100px; }</style>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fff;font-family:Arial,sans-serif;color:#253044;padding:16px}
+    .container{width:100%;max-width:420px;padding:40px 35px;border:1px solid #e5e8ed;border-radius:12px;box-shadow:0 5px 24px #0000000f;background:#fff;text-align:center}
+    .brand{text-align:center;font-size:24px;font-weight:bold;margin-bottom:30px}
+    h1{font-size:23px;margin:0 0 12px}
+    p{font-size:14px;line-height:1.5;color:#626d7c;margin:0 0 25px}
+    .spinner{width:36px;height:36px;border:3px solid #e5e8ed;border-top-color:#253044;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 20px}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .footer{text-align:center;font-size:12px;color:#89919d;margin-top:22px}
+    @media (max-width: 480px){
+      .container{padding:30px 22px}
+      h1{font-size:21px}
+    }
+  </style>
 </head>
 <body>
-  <h3>Deine ersten Antworten wurden übermittelt!</h3>
-  <p>Du wirst automatisch zur nächsten Frage weitergeleitet...</p>
+  <div class="container">
+    <div class="brand">DEIN LOGO / NAME</div>
+    <div class="spinner"></div>
+    <h1>Daten übermittelt</h1>
+    <p>Vielen Dank! Du wirst jetzt automatisch zur letzten Frage weitergeleitet...</p>
+    <div class="footer">Bitte schließe dieses Fenster nicht</div>
+  </div>
 
   <script>
     const params = new URLSearchParams(window.location.search);
     const sid = params.get("sid");
 
-    // Nach 2 Sekunden automatisch zu Teil 2 weiterleiten
     setTimeout(() => {
       window.location.href = `teil2.html?sid=${sid}`;
-    }, 10000);
+    }, 2000);
   </script>
 </body>
 </html>
