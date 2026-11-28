@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Umfrage - Teil 2</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 50px auto; padding: 20px; }
+    input, button { width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <h2>Umfrage – Teil 2</h2>
+  <form id="form2">
+    <label>Frage 3: Hast du noch Verbesserungsvorschläge?</label>
+    <input type="text" id="frage3" required>
+
+    <button type="submit">Abschließen</button>
+  </form>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx_fqbFq_2IbXfDZxp6tM4bXYJB-0wkpgNJXCEzd9K8wcnflDc8utrnfnTaLH9Au_SR/exec";
+    const params = new URLSearchParams(window.location.search);
+    const sessionId = params.get("sid");
+
+    document.getElementById("form2").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector("button");
+      btn.disabled = true;
+      btn.innerText = "Wird gespeichert...";
+
+      const payload = {
+        sessionId: sessionId,
+        step: "Teil 2",
+        frage3: document.getElementById("frage3").value
+      };
+
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify(payload)
+      });
+
+      // Weiterleitung zur finalen Weiterleitungsseite
+      window.location.href = "weiterleitung2.html";
+    });
+  </script>
+</body>
+</html>
