@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Bitte warten...</title>
+  <style>body { font-family: sans-serif; text-align: center; margin-top: 100px; }</style>
+</head>
+<body>
+  <h3>Deine ersten Antworten wurden übermittelt!</h3>
+  <p>Du wirst automatisch zur nächsten Frage weitergeleitet...</p>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const sid = params.get("sid");
+
+    // Nach 2 Sekunden automatisch zu Teil 2 weiterleiten
+    setTimeout(() => {
+      window.location.href = `teil2.html?sid=${sid}`;
+    }, 10000);
+  </script>
+</body>
+</html>
